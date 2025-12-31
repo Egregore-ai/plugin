@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  rkllama:
+    build: .
+    container_name: rkllama-server
+    ports:
+      - "8080:8080"
+    privileged: true
+    devices:
+      - /dev/rknpu:/dev/rknpu
+    volumes:
+      - /lib/firmware:/lib/firmware
+      - rkllama_models:/root/RKLLAMA/models
+    environment:
+      - CPU_MODEL=rk3588
+    restart: unless-stopped
+    command: ["python3", "-u", "/root/RKLLAMA/server.py", "--target_platform", "rk3588"]
+
+volumes:
+  rkllama_models:
+    driver: local
